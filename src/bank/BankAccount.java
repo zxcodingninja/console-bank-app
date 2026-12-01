@@ -7,7 +7,7 @@ public class BankAccount {
 
     private String firstName;
     private String lastName;
-    private double balance;
+    protected double balance;
     private double rate;
     private String accountType;
     private double monthlyFee;

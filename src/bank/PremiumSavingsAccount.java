@@ -13,7 +13,7 @@ public class PremiumSavingsAccount extends SavingsAccount {
 
     @Override
     public double calculateAnnualProfit() {
-       return super.calculateAnnualProfit() + (getBalance()*(cashbackRate/100));
+       return super.calculateAnnualProfit() + (balance*(cashbackRate/100));
     }
     public double getCashbackRate() {
         return cashbackRate;

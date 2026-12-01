@@ -92,6 +92,12 @@ public class BankAccount {
         } else return " ";
     }
 
+
+    public void deposit(double amount, String description) {
+        deposit(amount);
+        System.out.println("Note: "+ description);
+    }
+
     public double calculateAnnualProfit() {
         return this.balance * (this.rate / 100) - (12 * this.monthlyFee);
     }

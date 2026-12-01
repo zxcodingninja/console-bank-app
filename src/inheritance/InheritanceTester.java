@@ -17,5 +17,6 @@ public class InheritanceTester {
         rectangle.print();
 
         square.print("square");
+
     }
 }

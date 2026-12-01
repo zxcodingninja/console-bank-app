@@ -84,9 +84,13 @@ public class BankApp {
                     return;
             }
 
-            if(accountType.equals("SAVINGS")) {
-               account = new SavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit);
-            } else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
+            if(accountType.equals("SAVINGS") && accountTier == 'P') {
+               account = new PremiumSavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit, 1.5);
+
+            } else if (accountType.equals("SAVINGS")) {
+                account = new SavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit);
+            }
+            else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
 
 
             printAccountSummary(account, accountTierName);

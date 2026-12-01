@@ -10,4 +10,9 @@ public class Square extends Rectangle {
     }
 
 
+    public void print(String what) {
+        System.out.println("I'm a " + what);
+    }
+
+
 }

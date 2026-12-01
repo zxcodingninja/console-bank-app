@@ -133,7 +133,7 @@ public class BankApp {
 
                     LoanApplication application = new LoanApplication(requestedLoanAmount, score);
                     if (isEligibleForLoan(account, application)) {
-                        account.deposit(application.requestedAmount());
+                        account.deposit(application.requestedAmount(), "Approved Bank Loan");
                         System.out.println("[APPROVED] Congratulations! Loan of $ " + requestedLoanAmount + " has been credited to your account.");
                         System.out.println("Your current balance: $" + account.getBalance());
                     } else {

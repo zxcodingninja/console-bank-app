@@ -1,6 +1,6 @@
 package bank;
 
-public class SavingsAccount extends BankAccount{
+public sealed  class SavingsAccount extends BankAccount permits PremiumSavingsAccount{
     private double minimumBalance;
 
 
@@ -21,7 +21,7 @@ public class SavingsAccount extends BankAccount{
     @Override
     public boolean withdraw(double amount) {
         if((balance - amount) < minimumBalance) {
-            System.out.println("Your balance after withdraw is lower too low. Please, keep balance at least at " + minimumBalance);
+            System.out.println("Your balance after withdraw is lower too low. Please, keep balance at least at " + minimumBalance+"$");
             return false;
         } else return super.withdraw(amount);
     }

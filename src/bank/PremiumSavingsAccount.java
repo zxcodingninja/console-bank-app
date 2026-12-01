@@ -1,6 +1,6 @@
 package bank;
 
-public class PremiumSavingsAccount extends SavingsAccount {
+public final class PremiumSavingsAccount extends SavingsAccount {
 
 
     private double cashbackRate;

@@ -199,6 +199,8 @@ public class BankApp {
     }
 
 
+
+
     public static boolean isEligibleForLoan(BankAccount account, LoanApplication application) {
         return account.getBalance() >= 2000.0 && application.creditScore() >= 650 && application.requestedAmount() <= (account.getBalance() * 2);
     }

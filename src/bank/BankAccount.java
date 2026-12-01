@@ -2,7 +2,7 @@ package bank;
 
 import org.w3c.dom.ls.LSOutput;
 
-public class BankAccount {
+public sealed  class BankAccount permits SavingsAccount {
 
 
     private String firstName;

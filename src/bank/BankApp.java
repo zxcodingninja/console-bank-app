@@ -83,7 +83,10 @@ public class BankApp {
                     scanner.close();
                     return;
             }
-            account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
+
+            if(accountType.equals("SAVINGS")) {
+               account = new SavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit);
+            } else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
 
 
             printAccountSummary(account, accountTierName);

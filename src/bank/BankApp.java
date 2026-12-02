@@ -62,6 +62,7 @@ public class BankApp {
                 default -> "Your Account Tier is not set yet. Please contact our support";
             };
 
+            printPlansComparison(deposit);
 
             System.out.println("Choose account type (SAVINGS / CHECKING / STUDENT)");
             accountType = scanner.next().toUpperCase();
@@ -84,13 +85,12 @@ public class BankApp {
                     return;
             }
 
-            if(accountType.equals("SAVINGS") && accountTier == 'P') {
-               account = new PremiumSavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit, 1.5);
+            if (accountType.equals("SAVINGS") && accountTier == 'P') {
+                account = new PremiumSavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit, 1.5);
 
             } else if (accountType.equals("SAVINGS")) {
                 account = new SavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit);
-            }
-            else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
+            } else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
 
 
             printAccountSummary(account, accountTierName);
@@ -152,8 +152,8 @@ public class BankApp {
                     account.printTransactionHistory();
                     break;
                 case 7:
-                System.out.println("Thank you for banking with us. Goodbye!");
-                break;
+                    System.out.println("Thank you for banking with us. Goodbye!");
+                    break;
                 default:
                     System.out.println("[ERROR] Invalid option! Please choose between 1 and 7.");
                     break;
@@ -180,7 +180,7 @@ public class BankApp {
 
     public static void printAccountSummary(BankAccount account, String accountTierName) {
         System.out.println("--- Account Summary---");
-        System.out.println("Account Holder: " + account.getFirstName() + " " + account.getLastName() + " ("+ account.getInitials()+")");
+        System.out.println("Account Holder: " + account.getFirstName() + " " + account.getLastName() + " (" + account.getInitials() + ")");
         System.out.println("Initial Deposit: " + account.getBalance());
         System.out.println("Annual rate: " + account.getRate());
         System.out.println("Expected Annual Profit: " + account.calculateAnnualProfit());
@@ -199,10 +199,17 @@ public class BankApp {
     }
 
 
-
-
     public static boolean isEligibleForLoan(BankAccount account, LoanApplication application) {
         return account.getBalance() >= 2000.0 && application.creditScore() >= 650 && application.requestedAmount() <= (account.getBalance() * 2);
+    }
+
+    public static void printPlansComparison(double deposit) {
+        BankAccount[] plans = new BankAccount[]{new BankAccount("Demo", "Client", deposit, "CHECKING", 0.0, 5.0, 'B'), new SavingsAccount("Demo", "Client", deposit, "SAVINGS", 5.0, 0.0, 'S', 100.0), new PremiumSavingsAccount("Demo", "Client", deposit, "PREMIUM", 10.0, 0.0, 'P', 100.0, 1.5)};
+        System.out.println("--- Annual Profit Comparison (1 Year) ---");
+        for (BankAccount plan : plans) {
+            System.out.println(String.format("%s: $%.2f", plan.getAccountType(), plan.calculateAnnualProfit()));
+        }
+
     }
 
 }

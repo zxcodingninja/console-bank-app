@@ -188,6 +188,12 @@ public class BankApp {
         System.out.println("Tier: " + accountTierName + " (" + account.getAccountTier() + ")");
         System.out.println("Account Type: " + account.getAccountType());
         System.out.println("Monthly Fee: $" + account.getMonthlyFee());
+        if(account instanceof SavingsAccount savings) {
+            System.out.println("Minimal Allowed Balance: $" + savings.getMinimumBalance());
+        }
+        if (account instanceof PremiumSavingsAccount premium) {
+            System.out.println("Your cashback rate: " + premium.getCashbackRate() + "%");
+        }
     }
 
     public static void calculateInvestmentProjection(double projectedBalance, double rate, int years) {

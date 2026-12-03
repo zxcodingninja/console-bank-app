@@ -94,6 +94,7 @@ public class BankApp {
 
 
             printAccountSummary(account, accountTierName);
+            printAccountPerks(account);
 
         } else {
             double shortAmount = minDeposit - deposit;
@@ -204,16 +205,27 @@ public class BankApp {
         }
     }
 
+    public static void printAccountPerks(BankAccount account) {
+        if(account instanceof PremiumSavingsAccount premium) {
+            System.out.println("VIP Active. Personal manager, fee free transactions and higher cashback: " + premium.getCashbackRate() + "%");
+        }
+        else if (account instanceof SavingsAccount savings) {
+            System.out.println("Savings Active. Yearly % + minimum balance control: $" + savings.getMinimumBalance());
+        } else {
+            System.out.println("Basic Active. Base operations without any requirements");
+        }
+    }
+
 
     public static boolean isEligibleForLoan(BankAccount account, LoanApplication application) {
         return account.getBalance() >= 2000.0 && application.creditScore() >= 650 && application.requestedAmount() <= (account.getBalance() * 2);
     }
 
     public static void printPlansComparison(double deposit) {
-        BankAccount[] plans = new BankAccount[]{new BankAccount("Demo", "Client", deposit, "CHECKING", 0.0, 5.0, 'B'), new SavingsAccount("Demo", "Client", deposit, "SAVINGS", 5.0, 0.0, 'S', 100.0), new PremiumSavingsAccount("Demo", "Client", deposit, "PREMIUM", 10.0, 0.0, 'P', 100.0, 1.5)};
+        BankAccount[] plans = new BankAccount[]{new BankAccount("Demo", "Client", deposit, "CHECKING", 0.0, 5.0, 'B'), new SavingsAccount("Demo", "Client", deposit, "SAVINGS", 5.0, 0.0, 'S', 100.0), new PremiumSavingsAccount("Demo", "Client", deposit, "SAVINGS (Platinum / VIP)", 10.0, 0.0, 'P', 100.0, 1.5)};
         System.out.println("--- Annual Profit Comparison (1 Year) ---");
         for (BankAccount plan : plans) {
-            System.out.println(String.format("%s: $%.2f", plan.getAccountType(), plan.calculateAnnualProfit()));
+            System.out.println(String.format(Locale.US, "%s: $%.2f", plan.getAccountType(), plan.calculateAnnualProfit()));
         }
 
     }

@@ -1,6 +1,6 @@
 package bank;
 
-public sealed  class SavingsAccount extends BankAccount permits PremiumSavingsAccount{
+public sealed  class SavingsAccount extends BankAccount implements Taxable permits PremiumSavingsAccount{
     private double minimumBalance;
 
 
@@ -29,6 +29,16 @@ public sealed  class SavingsAccount extends BankAccount permits PremiumSavingsAc
     @Override
     public String getAccountCategory() {
         return "Long-Term Savings";
+    }
+
+
+    @Override
+   public double calculateAnnualTax() {
+        double profit = calculateAnnualProfit();
+        if (profit > 0) {
+            return profit * 0.15;
+        } else return 0.0;
+
     }
 
 }

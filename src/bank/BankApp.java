@@ -198,6 +198,9 @@ public class BankApp {
         if (account instanceof PremiumSavingsAccount premium) {
             System.out.println("Your cashback rate: " + premium.getCashbackRate() + "%");
         }
+        if (account instanceof Taxable taxable) {
+            System.out.println("Taxes to pay: $" + taxable.calculateAnnualTax());
+        }
     }
 
     public static void calculateInvestmentProjection(double projectedBalance, double rate, int years) {

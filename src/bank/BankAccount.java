@@ -2,8 +2,9 @@ package bank;
 
 import org.w3c.dom.ls.LSOutput;
 
-public sealed  class BankAccount permits SavingsAccount {
+public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount  {
 
+    public abstract String getAccountCategory();
 
     private String firstName;
     private String lastName;

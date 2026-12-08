@@ -1,7 +1,9 @@
 package bank;
 
+
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.Set;
 
 public class BankApp {
 
@@ -64,9 +66,15 @@ public class BankApp {
 
             printPlansComparison(deposit);
 
+            Set<String> validAccountTypes = Set.of("SAVINGS", "CHECKING", "STUDENT");
+
+
             System.out.println("Choose account type (SAVINGS / CHECKING / STUDENT)");
             accountType = scanner.next().toUpperCase();
-
+            if(!validAccountTypes.contains(accountType)) {
+                System.out.println("Unknown account type. Defaulting to Checking");
+                accountType = "CHECKING";
+            }
 
             switch (accountType) {
 

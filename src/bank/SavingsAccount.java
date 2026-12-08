@@ -26,4 +26,9 @@ public sealed  class SavingsAccount extends BankAccount permits PremiumSavingsAc
         } else return super.withdraw(amount);
     }
 
+    @Override
+    public String getAccountCategory() {
+        return "Long-Term Savings";
+    }
+
 }

@@ -90,7 +90,8 @@ public class BankApp {
 
             } else if (accountType.equals("SAVINGS")) {
                 account = new SavingsAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier, minDeposit);
-            } else account = new BankAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
+            } else
+                account = new CheckingAccount(firstName, lastName, deposit, accountType, rate, monthlyFee, accountTier);
 
 
             printAccountSummary(account, accountTierName);
@@ -182,6 +183,7 @@ public class BankApp {
     public static void printAccountSummary(BankAccount account, String accountTierName) {
         System.out.println("--- Account Summary---");
         System.out.println("Account Holder: " + account.getFirstName() + " " + account.getLastName() + " (" + account.getInitials() + ")");
+        System.out.println("Account Category: " + account.getAccountCategory());
         System.out.println("Initial Deposit: " + account.getBalance());
         System.out.println("Annual rate: " + account.getRate());
         System.out.println("Expected Annual Profit: " + account.calculateAnnualProfit());
@@ -189,7 +191,8 @@ public class BankApp {
         System.out.println("Tier: " + accountTierName + " (" + account.getAccountTier() + ")");
         System.out.println("Account Type: " + account.getAccountType());
         System.out.println("Monthly Fee: $" + account.getMonthlyFee());
-        if(account instanceof SavingsAccount savings) {
+
+        if (account instanceof SavingsAccount savings) {
             System.out.println("Minimal Allowed Balance: $" + savings.getMinimumBalance());
         }
         if (account instanceof PremiumSavingsAccount premium) {
@@ -206,10 +209,9 @@ public class BankApp {
     }
 
     public static void printAccountPerks(BankAccount account) {
-        if(account instanceof PremiumSavingsAccount premium) {
+        if (account instanceof PremiumSavingsAccount premium) {
             System.out.println("VIP Active. Personal manager, fee free transactions and higher cashback: " + premium.getCashbackRate() + "%");
-        }
-        else if (account instanceof SavingsAccount savings) {
+        } else if (account instanceof SavingsAccount savings) {
             System.out.println("Savings Active. Yearly % + minimum balance control: $" + savings.getMinimumBalance());
         } else {
             System.out.println("Basic Active. Base operations without any requirements");
@@ -222,7 +224,7 @@ public class BankApp {
     }
 
     public static void printPlansComparison(double deposit) {
-        BankAccount[] plans = new BankAccount[]{new BankAccount("Demo", "Client", deposit, "CHECKING", 0.0, 5.0, 'B'), new SavingsAccount("Demo", "Client", deposit, "SAVINGS", 5.0, 0.0, 'S', 100.0), new PremiumSavingsAccount("Demo", "Client", deposit, "SAVINGS (Platinum / VIP)", 10.0, 0.0, 'P', 100.0, 1.5)};
+        BankAccount[] plans = new BankAccount[]{new CheckingAccount("Demo", "Client", deposit, "CHECKING", 0.0, 5.0, 'B'), new SavingsAccount("Demo", "Client", deposit, "SAVINGS", 5.0, 0.0, 'S', 100.0), new PremiumSavingsAccount("Demo", "Client", deposit, "SAVINGS (Platinum / VIP)", 10.0, 0.0, 'P', 100.0, 1.5)};
         System.out.println("--- Annual Profit Comparison (1 Year) ---");
         for (BankAccount plan : plans) {
             System.out.println(String.format(Locale.US, "%s: $%.2f", plan.getAccountType(), plan.calculateAnnualProfit()));

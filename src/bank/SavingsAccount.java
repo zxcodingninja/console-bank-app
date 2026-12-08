@@ -36,7 +36,7 @@ public sealed  class SavingsAccount extends BankAccount implements Taxable permi
    public double calculateAnnualTax() {
         double profit = calculateAnnualProfit();
         if (profit > 0) {
-            return profit * 0.15;
+            return profit * getTaxRate();
         } else return 0.0;
 
     }

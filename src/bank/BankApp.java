@@ -2,6 +2,7 @@ package bank;
 
 
 import java.util.Locale;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -56,13 +57,14 @@ public class BankApp {
                 System.out.println("[BONUS APPLIED] VIP status unlocked! $" + welcomeBonus + " bonus added to your deposit.");
             }
 
-            String accountTierName = switch (accountTier) {
-                case 'B' -> "Bronze";
-                case 'S' -> "Silver";
-                case 'G' -> "Gold";
-                case 'P' -> "Platinum";
-                default -> "Your Account Tier is not set yet. Please contact our support";
-            };
+            Map<Character, String> tierNames = Map.of(
+                    'B', "Bronze",
+                    'S', "Silver",
+                    'G', "Gold",
+                    'P', "Platinum"
+            );
+
+            String accountTierName = tierNames.getOrDefault(accountTier, "Your Account Tier is not set yet. Please contact our support");
 
             printPlansComparison(deposit);
 
@@ -71,7 +73,7 @@ public class BankApp {
 
             System.out.println("Choose account type (SAVINGS / CHECKING / STUDENT)");
             accountType = scanner.next().toUpperCase();
-            if(!validAccountTypes.contains(accountType)) {
+            if (!validAccountTypes.contains(accountType)) {
                 System.out.println("Unknown account type. Defaulting to Checking");
                 accountType = "CHECKING";
             }

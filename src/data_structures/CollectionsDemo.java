@@ -1,14 +1,12 @@
 package data_structures;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class CollectionsDemo {
     static void main(String[] args) {
 //        setDemo();
-        listDemo();
+//        listDemo();
+        queueDemo();
     }
 
     public static void setDemo() {
@@ -50,6 +48,21 @@ public class CollectionsDemo {
 
 
         List moreFruit = List.of("cherry", "plum"); //immutable
+    }
+
+    public static void queueDemo() {
+        Queue fruits = new LinkedList();
+        fruits.add("Apple");
+        fruits.add("Lemon");
+        fruits.add("Banana");
+        fruits.add("Orange");
+        fruits.add("Lemon");
+
+        var removed = fruits.remove();
+        System.out.println(fruits);
+
+        System.out.println(removed);
+        System.out.println("Head of queue: "+ fruits.peek());
     }
 
 }

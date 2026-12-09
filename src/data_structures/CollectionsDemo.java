@@ -4,9 +4,9 @@ import java.util.*;
 
 public class CollectionsDemo {
     static void main(String[] args) {
-//        setDemo();
+        setDemo();
 //        listDemo();
-//        queueDemo();
+//     queueDemo();
         mapDemo();
     }
 
@@ -17,16 +17,22 @@ public class CollectionsDemo {
         fruits.add("lemon");
         fruits.add("apple");
 
-        System.out.println(fruits);
-        System.out.println("Contains lemon? " + fruits.contains("lemon"));
 
-        fruits.remove("banana");
-        System.out.println(fruits);
-        System.out.println("Size: " + fruits.size());
+        var i = fruits.iterator();
+        while(i.hasNext()) {
+            System.out.println(i.next());
+        }
 
-        Set moreFruit = Set.of("pear", "raisin", "cherry");
+//        System.out.println(fruits);
+//        System.out.println("Contains lemon? " + fruits.contains("lemon"));
+//
+//        fruits.remove("banana");
+//        System.out.println(fruits);
+//        System.out.println("Size: " + fruits.size());
+//
+//        Set moreFruit = Set.of("pear", "raisin", "cherry");
 //        moreFruit.add("cranberry");
-        System.out.println(moreFruit);
+//        System.out.println(moreFruit);
     }
 
     public static void listDemo() {
@@ -78,13 +84,22 @@ public class CollectionsDemo {
 
         System.out.println(fruitCalories);
 
+        Set mapEntries = fruitCalories.entrySet();
+        var i = mapEntries.iterator();
+
+        while(i.hasNext()) {
+            Map.Entry entry = (Map.Entry)i.next();
+            System.out.println(entry.getKey());
+            System.out.println(entry.getValue());
+        }
+
         System.out.println("banana calories: " + fruitCalories.get("banana"));
         System.out.println("contains grapes ? : " + fruitCalories.containsKey("grapes"));
 
         Map immutableFruitCalories = Map.of(
                 "apple", 95,
                 "lemon", 20,
-                "grapes",122
+                "grapes", 122
         );
     }
 

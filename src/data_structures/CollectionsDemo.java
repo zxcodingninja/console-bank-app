@@ -1,12 +1,16 @@
 package data_structures;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class CollectionsDemo {
-     static void main(String[] args) {
-        setDemo();
+    static void main(String[] args) {
+//        setDemo();
+        listDemo();
     }
+
     public static void setDemo() {
         Set fruits = new HashSet();
         fruits.add("apple");
@@ -25,4 +29,27 @@ public class CollectionsDemo {
 //        moreFruit.add("cranberry");
         System.out.println(moreFruit);
     }
+
+    public static void listDemo() {
+        List fruits = new ArrayList();
+        fruits.add("Apple");
+        fruits.add("Lemon");
+        fruits.add("Banana");
+        fruits.add("Orange");
+
+        fruits.set(3, "Grape");
+        fruits.add("Lemon");
+
+        fruits.remove(fruits.size() - 1);
+
+        fruits.remove("Lemon");
+        System.out.println(fruits);
+        System.out.println("Index 2: "+ fruits.get(2));
+
+        System.out.println(fruits.indexOf("Banana"));
+
+
+        List moreFruit = List.of("cherry", "plum"); //immutable
+    }
+
 }

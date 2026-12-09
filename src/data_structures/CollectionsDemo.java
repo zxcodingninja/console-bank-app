@@ -6,7 +6,8 @@ public class CollectionsDemo {
     static void main(String[] args) {
 //        setDemo();
 //        listDemo();
-        queueDemo();
+//        queueDemo();
+        mapDemo();
     }
 
     public static void setDemo() {
@@ -65,4 +66,19 @@ public class CollectionsDemo {
         System.out.println("Head of queue: "+ fruits.peek());
     }
 
+
+    public static void mapDemo() {
+        Map fruitCalories = new HashMap();
+        fruitCalories.put("orange", 77);
+        fruitCalories.put("apple", 55);
+        fruitCalories.put("banana", 33);
+        fruitCalories.put("grapes", 122);
+        fruitCalories.putIfAbsent("lemon", 20);
+        fruitCalories.remove("lemon");
+
+        System.out.println(fruitCalories);
+
+        System.out.println("banana calories: " + fruitCalories.get("banana"));
+        System.out.println("contains grapes ? : " + fruitCalories.containsKey("grapes"));
+    }
 }

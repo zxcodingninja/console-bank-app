@@ -1,6 +1,7 @@
 package bank;
 
-import org.w3c.dom.ls.LSOutput;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount  {
 
@@ -13,8 +14,8 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     private String accountType;
     private double monthlyFee;
     private char accountTier;
-    private final double[] transactionHistory = new double[5];
-    private int transactionCount = 0;
+    private final List<Double> transactionHistory = new ArrayList<>();
+
 
 
     public BankAccount(String firstName, String lastName, double initialBalance, String accountType, double rate, double monthlyFee, char accountTier) {
@@ -55,7 +56,7 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     }
 
     public void printTransactionHistory() {
-        if (transactionCount == 0) {
+        if (transactionHistory.isEmpty()) {
             System.out.println("No transactions yet.");
 
         } else {
@@ -64,15 +65,15 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     }
 
     public String buildTransactionHistory() {
-        if(transactionCount==0) {
+        if(transactionHistory.isEmpty()) {
             return "No transactions yet";
         }
         else {
             var modifedString = new StringBuilder();
             modifedString.append("--- Recent Transactions ---\n");
             int operationNumber = 1;
-            for (int i = transactionCount - 1; i >= 0; i--) {
-                modifedString.append(String.format("%d. $%.2f\n", operationNumber, transactionHistory[i]));
+            for (int i = transactionHistory.size() - 1; i >= 0; i--) {
+                modifedString.append(String.format("%d. $%.2f\n", operationNumber, transactionHistory.get(i)));
                 operationNumber++;
             }
             return modifedString.toString();
@@ -80,10 +81,8 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     }
 
     private void recordTransaction(double amount) {
-        if (transactionCount < transactionHistory.length) {
-            transactionHistory[transactionCount] = amount;
-            transactionCount++;
-        }
+
+        transactionHistory.add(amount);
     }
 
     public String getInitials() {

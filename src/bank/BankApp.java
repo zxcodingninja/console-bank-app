@@ -8,15 +8,30 @@ import java.util.Set;
 
 public class BankApp {
 
+    private static final Map<Character, String>  TIER_NAMES = Map.of(
+            'B', "Bronze",
+            'S', "Silver",
+            'G', "Gold",
+            'P', "Platinum"
+    );
+
+    public static void printAvailableTiers() {
+        System.out.println("--- Available Account Tiers ---");
+        for(Map.Entry<Character, String> tier : TIER_NAMES.entrySet()) {
+            System.out.println(tier.getKey() + " -> " + tier.getValue());
+        }
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         final double bonusThreshold = 5000.0;
         final double welcomeBonus = 250.0;
         final double minDeposit = 100.0;
+
         double rate;
 
         System.out.println("=== Java Bank: Account Opening ===");
+        printAvailableTiers();
 
         scanner.useLocale(Locale.US);
 
@@ -57,14 +72,9 @@ public class BankApp {
                 System.out.println("[BONUS APPLIED] VIP status unlocked! $" + welcomeBonus + " bonus added to your deposit.");
             }
 
-            Map<Character, String> tierNames = Map.of(
-                    'B', "Bronze",
-                    'S', "Silver",
-                    'G', "Gold",
-                    'P', "Platinum"
-            );
 
-            String accountTierName = tierNames.getOrDefault(accountTier, "Your Account Tier is not set yet. Please contact our support");
+
+            String accountTierName = TIER_NAMES.getOrDefault(accountTier, "Your Account Tier is not set yet. Please contact our support");
 
             printPlansComparison(deposit);
 

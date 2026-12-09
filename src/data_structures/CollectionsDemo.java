@@ -6,7 +6,8 @@ public class CollectionsDemo {
     static void main(String[] args) {
 //        setDemo();
 //        listDemo();
-        queueDemo();
+//        queueDemo();
+        mapDemo();
     }
 
     public static void setDemo() {
@@ -42,7 +43,7 @@ public class CollectionsDemo {
 
         fruits.remove("Lemon");
         System.out.println(fruits);
-        System.out.println("Index 2: "+ fruits.get(2));
+        System.out.println("Index 2: " + fruits.get(2));
 
         System.out.println(fruits.indexOf("Banana"));
 
@@ -62,7 +63,30 @@ public class CollectionsDemo {
         System.out.println(fruits);
 
         System.out.println(removed);
-        System.out.println("Head of queue: "+ fruits.peek());
+        System.out.println("Head of queue: " + fruits.peek());
     }
+
+
+    public static void mapDemo() {
+        Map fruitCalories = new HashMap();
+        fruitCalories.put("orange", 77);
+        fruitCalories.put("apple", 55);
+        fruitCalories.put("banana", 33);
+        fruitCalories.put("grapes", 122);
+        fruitCalories.putIfAbsent("lemon", 20);
+        fruitCalories.remove("lemon");
+
+        System.out.println(fruitCalories);
+
+        System.out.println("banana calories: " + fruitCalories.get("banana"));
+        System.out.println("contains grapes ? : " + fruitCalories.containsKey("grapes"));
+
+        Map immutableFruitCalories = Map.of(
+                "apple", 95,
+                "lemon", 20,
+                "grapes",122
+        );
+    }
+
 
 }

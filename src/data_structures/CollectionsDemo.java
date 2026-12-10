@@ -7,7 +7,7 @@ public class CollectionsDemo {
         //      setDemo();
         listDemo();
 //     queueDemo();
-        mapDemo();
+//        mapDemo();
     }
 
     public static void setDemo() {
@@ -45,9 +45,20 @@ public class CollectionsDemo {
         fruits.set(3, "Grape");
         fruits.add("Lemon");
 
-        for (String fruit : fruits) {
-            System.out.println(fruit);
-        }
+
+        fruits.forEach(f -> System.out.println(f));
+
+        fruits.forEach(System.out::println); // alternative - method reference
+
+
+        fruits.forEach(f -> {
+            f = "fruit: " + f;
+            System.out.println(f);
+        });
+
+//        for (String fruit : fruits) {
+//            System.out.println(fruit);
+//        }
 
 //        fruits.remove(fruits.size() - 1);
 //
@@ -84,16 +95,21 @@ public class CollectionsDemo {
         fruitCalories.put("orange", 77);
         fruitCalories.put("apple", 55);
         fruitCalories.put("banana", 33);
-        fruitCalories.put("grapes", 122);
+        fruitCalories.put("grape", 122);
         fruitCalories.putIfAbsent("lemon", 20);
         fruitCalories.remove("lemon");
 
 
-        for (Map.Entry calorieInfo : fruitCalories.entrySet()) {
-            System.out.println(calorieInfo.getKey() + ": " + calorieInfo.getValue());
+        fruitCalories.forEach((f, c) -> {
+            System.out.println(f + " has " + c + " calories");
+        });
 
 
-        }
+//        for (Map.Entry calorieInfo : fruitCalories.entrySet()) {
+//            System.out.println(calorieInfo.getKey() + ": " + calorieInfo.getValue());
+//
+//
+//        }
 
 //        System.out.println(fruitCalories);
 //

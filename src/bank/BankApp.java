@@ -17,9 +17,10 @@ public class BankApp {
 
     public static void printAvailableTiers() {
         System.out.println("--- Available Account Tiers ---");
-        for(Map.Entry<Character, String> tier : TIER_NAMES.entrySet()) {
-            System.out.println(tier.getKey() + " -> " + tier.getValue());
-        }
+        TIER_NAMES.forEach((k, v)-> {
+            System.out.println(k + " -> " + v);
+        });
+
     }
 
     public static void main(String[] args) {

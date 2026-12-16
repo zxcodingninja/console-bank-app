@@ -98,6 +98,16 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
         System.out.println("Note: "+ description);
     }
 
+    public void printDeposit() {
+        System.out.println("--- Deposits Only ---");
+        transactionHistory.stream().filter(t -> t > 0).forEach(System.out::println);
+
+        if (transactionHistory.stream().anyMatch(t-> t < 0)) {
+            System.out.println("Note: Account has withdrawal operations.");
+        };
+
+    }
+
     public double calculateAnnualProfit() {
         return this.balance * (this.rate / 100) - (12 * this.monthlyFee);
     }

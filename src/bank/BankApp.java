@@ -173,6 +173,7 @@ public class BankApp {
 
                 case 6:
                     account.printTransactionHistory();
+                    account.printDeposit();
                     break;
                 case 7:
                     System.out.println("Thank you for banking with us. Goodbye!");

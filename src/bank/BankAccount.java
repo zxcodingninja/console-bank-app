@@ -2,8 +2,9 @@ package bank;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
-public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount  {
+public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount {
 
     public abstract String getAccountCategory();
 
@@ -15,7 +16,6 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     private double monthlyFee;
     private char accountTier;
     private final List<Double> transactionHistory = new ArrayList<>();
-
 
 
     public BankAccount(String firstName, String lastName, double initialBalance, String accountType, double rate, double monthlyFee, char accountTier) {
@@ -65,10 +65,9 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
     }
 
     public String buildTransactionHistory() {
-        if(transactionHistory.isEmpty()) {
+        if (transactionHistory.isEmpty()) {
             return "No transactions yet";
-        }
-        else {
+        } else {
             var modifedString = new StringBuilder();
             modifedString.append("--- Recent Transactions ---\n");
             int operationNumber = 1;
@@ -95,16 +94,24 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
 
     public void deposit(double amount, String description) {
         deposit(amount);
-        System.out.println("Note: "+ description);
+        System.out.println("Note: " + description);
     }
 
     public void printDeposit() {
         System.out.println("--- Deposits Only ---");
-        transactionHistory.stream().filter(t -> t > 0).forEach(System.out::println);
+        transactionHistory.stream()
+                .filter(t -> t > 0)
+                .map(t -> String.format(Locale.US, "+$%.2f", t))
+                .forEach(System.out::println);
 
-        if (transactionHistory.stream().anyMatch(t-> t < 0)) {
+        if (transactionHistory.stream().anyMatch(t -> t < 0)) {
             System.out.println("Note: Account has withdrawal operations.");
-        };
+        }
+        ;
+
+        double totalDeposited = transactionHistory.stream().filter(t -> t > 0).reduce(0.0, (a, b) -> a + b);
+        System.out.println("Total Deposited: $" + totalDeposited);
+
 
     }
 

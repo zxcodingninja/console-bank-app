@@ -1,6 +1,7 @@
 package streams;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class StreamOperations {
     static List<String> veggies = List.of(
@@ -18,8 +19,11 @@ public class StreamOperations {
 //        filterDemo();
 
 //        mapDemo();
-        reduceDemo();
-        intReduceDemo();
+//        reduceDemo();
+//        intReduceDemo();
+        collectDemo();
+
+        multiOperationDemo();
     }
 
     public static void anyMatchDemo() {
@@ -58,5 +62,21 @@ public class StreamOperations {
         System.out.println(numbers.stream().reduce(0, (a,b) -> a+b));
     }
 
+    public static void collectDemo () {
+        List<String> veggiesEndingInS = veggies.stream()
+                .filter(v->v.endsWith("s"))
+                .collect(Collectors.toList());
+
+        veggiesEndingInS.forEach(System.out::println);
+    }
+
+    public static void multiOperationDemo() {
+        veggies.stream()
+                .sorted()
+                .filter(v->v.startsWith("c"))
+                .map(String::toUpperCase)
+                .map(v-> v.transform(w->"yummy " + w))
+                .forEach(System.out::println);
+    }
 
 }

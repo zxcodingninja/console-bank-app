@@ -115,6 +115,13 @@ public abstract sealed class BankAccount permits SavingsAccount, CheckingAccount
 
     }
 
+    public List<Double> getDeposits() {
+        return transactionHistory.stream()
+                .filter(t -> t > 0)
+                .sorted()
+                .toList();
+    }
+
     public double calculateAnnualProfit() {
         return this.balance * (this.rate / 100) - (12 * this.monthlyFee);
     }

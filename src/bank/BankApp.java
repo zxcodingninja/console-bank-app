@@ -1,14 +1,11 @@
 package bank;
 
 
-import java.util.Locale;
-import java.util.Map;
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
 
 public class BankApp {
 
-    private static final Map<Character, String>  TIER_NAMES = Map.of(
+    private static final Map<Character, String> TIER_NAMES = Map.of(
             'B', "Bronze",
             'S', "Silver",
             'G', "Gold",
@@ -17,7 +14,7 @@ public class BankApp {
 
     public static void printAvailableTiers() {
         System.out.println("--- Available Account Tiers ---");
-        TIER_NAMES.forEach((k, v)-> {
+        TIER_NAMES.forEach((k, v) -> {
             System.out.println(k + " -> " + v);
         });
 
@@ -74,7 +71,6 @@ public class BankApp {
             }
 
 
-
             String accountTierName = TIER_NAMES.getOrDefault(accountTier, "Your Account Tier is not set yet. Please contact our support");
 
             printPlansComparison(deposit);
@@ -126,13 +122,19 @@ public class BankApp {
             return;
         }
 
-        int action;
+        int action = 0;
 
 
         do {
 
             printMenu();
-            action = scanner.nextInt();
+            try {
+                action = scanner.nextInt();
+            } catch(InputMismatchException e) {
+                System.out.println("[ERROR] Invalid input! Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
 
             switch (action) {
                 case 1:

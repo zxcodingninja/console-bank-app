@@ -174,6 +174,7 @@ public class BankApp {
                 case 6:
                     account.printTransactionHistory();
                     account.printDeposit();
+                    System.out.println("Sorted deposits: " + account.getDeposits());
                     break;
                 case 7:
                     System.out.println("Thank you for banking with us. Goodbye!");

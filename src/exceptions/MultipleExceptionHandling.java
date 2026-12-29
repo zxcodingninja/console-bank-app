@@ -8,17 +8,20 @@ import java.util.Scanner;
 public class MultipleExceptionHandling {
     static void main(String[] args) {
         File file = new File("files/numbers.txt");
-
+        Scanner fileReader = null;
         try {
-            Scanner fileReader = new Scanner(file);
-            while(fileReader.hasNext()) {
+            fileReader = new Scanner(file);
+            while (fileReader.hasNext()) {
                 System.out.println(fileReader.nextDouble());
             }
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch (InputMismatchException e) {
+            System.out.println(e.getMessage());
         }
-        catch (FileNotFoundException e) {
-            System.out.println(e.getMessage());
-        } catch(InputMismatchException e) {
-            System.out.println(e.getMessage());
+
+        finally {
+            fileReader.close();
         }
     }
 }
